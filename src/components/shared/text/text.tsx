@@ -36,7 +36,7 @@ export const Text = forwardRef<HTMLElement, TextProps>(function Text(
 
   return (
     <ElementType
-      // @ts-ignore: The ref will be fine like this.
+      // @ts-expect-error: The runtime element matches the caller-selected element type.
       ref={ref}
       {...domProps}
       className={twMerge(textStyles({ variant, color, className }))}

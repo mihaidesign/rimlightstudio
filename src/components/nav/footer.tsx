@@ -10,7 +10,7 @@ import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import { Tooltip } from "components/shared/tooltip";
 import IconLink from "components/shared/icon-link/icon-link";
 import { Placement } from "react-aria";
-import { navigationRoutes } from "./layout";
+import { navigationRoutes } from "./navigation-routes";
 import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 

@@ -1,6 +1,5 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
     "target": "ESNext",
     "module": "ESNext",
     "useDefineForClassFields": true,
@@ -65,14 +64,10 @@
   },
   "include": [
     "src",
+    "vite.config.ts",
     // "src/**/*.tsx"
   ],
   "exclude": [
     "node_modules"
-  ],
-  "references": [
-    {
-      "path": "./tsconfig.node.json"
-    }
   ]
 }

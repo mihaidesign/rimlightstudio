@@ -2,38 +2,21 @@ import { useEffect, useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBars, faBook, faContactBook, faHouse, faLightbulb, faX } from '@fortawesome/free-solid-svg-icons';
+import { faBars, faLightbulb, faX } from '@fortawesome/free-solid-svg-icons';
 import { faLightbulb as faLightbulbOutline } from '@fortawesome/free-regular-svg-icons';
-import { Translation } from "util/translationKeys";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "components/LanguageSwitcher";
 import { IconButton } from "components/shared/icon-button";
 import Footer from "./footer";
 import Logo from "components/shared/logo/logo";
-
-
-export const navigationRoutes = [
-  {
-    title: Translation.Menu.home,
-    path: "/",
-    icon: <FontAwesomeIcon icon={faHouse} className="text-emerald-green" />,
-  },
-  {
-    title: Translation.Menu.about,
-    path: "/about",
-    icon: <FontAwesomeIcon icon={faBook} className="text-emerald-green" />,
-  },
-  {
-    title: Translation.Menu.portfolio,
-    path: "/contact",
-    icon: <FontAwesomeIcon icon={faContactBook} className="text-emerald-green" />,
-  },
-];
+import { navigationRoutes } from "./navigation-routes";
 
 const Layout = () => {
 
   const [isNavOpen, setIsNavOpen] = useState(false);
-  const [isLightTheme, setIsLightTheme] = useState(false);
+  const [isLightTheme, setIsLightTheme] = useState(
+    () => localStorage.getItem('theme') === 'light',
+  );
   const { t } = useTranslation();
 
   const toggleNav = () => {
@@ -42,9 +25,7 @@ const Layout = () => {
 
   // Function to toggle the light or dark theme
   const toggleTheme = () => {
-    localStorage.setItem('theme', isLightTheme ? 'dark' : 'light');
-    setGlobalTheme(isLightTheme ? 'dark' : 'light');
-    setIsLightTheme(!isLightTheme);
+    setIsLightTheme((currentTheme) => !currentTheme);
   };
 
   // Function to set the global theme
@@ -56,19 +37,11 @@ const Layout = () => {
     }
   };
 
-  // Effect to get the stored theme (if any)
   useEffect(() => {
-    // if key is not stored in localstorage then set it to dark
-    const storedTheme = localStorage.getItem('theme');
-    if (storedTheme) {
-      setGlobalTheme(storedTheme);
-      setIsLightTheme(storedTheme === 'light');
-    } else {
-      setGlobalTheme('dark');
-      localStorage.setItem('theme', 'dark');
-      setIsLightTheme(false);
-    }
-  }, []);
+    const theme = isLightTheme ? 'light' : 'dark';
+    setGlobalTheme(theme);
+    localStorage.setItem('theme', theme);
+  }, [isLightTheme]);
 
   return (
     <>
