@@ -1,19 +1,20 @@
-import react from '@vitejs/plugin-react-swc';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
-import * as path from 'path';
+import { fileURLToPath, URL } from 'node:url';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
   resolve: {
     alias: [
-      { find: '@', replacement: path.resolve(__dirname, 'src') },
-      { find: 'components', replacement: path.resolve(__dirname, 'src/components') },
-      { find: 'assets', replacement: path.resolve(__dirname, 'src/assets') },
-      { find: 'images', replacement: path.resolve(__dirname, 'src/assets/images') },
-      { find: 'util', replacement: path.resolve(__dirname, 'src/util') },
-      { find: 'pages', replacement: path.resolve(__dirname, 'src/pages') },
-      { find: 'public', replacement: path.resolve(__dirname, 'public') },
+      { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
+      { find: 'components', replacement: fileURLToPath(new URL('./src/components', import.meta.url)) },
+      { find: 'assets', replacement: fileURLToPath(new URL('./src/assets', import.meta.url)) },
+      { find: 'images', replacement: fileURLToPath(new URL('./src/assets/images', import.meta.url)) },
+      { find: 'util', replacement: fileURLToPath(new URL('./src/util', import.meta.url)) },
+      { find: 'pages', replacement: fileURLToPath(new URL('./src/pages', import.meta.url)) },
+      { find: 'public', replacement: fileURLToPath(new URL('./public', import.meta.url)) },
     ],
   },
 });
